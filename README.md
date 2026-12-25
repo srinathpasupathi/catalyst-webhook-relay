@@ -4,6 +4,8 @@ Receive signed webhooks, store them, and deliver them to your own server with re
 
 I work on Catalyst at Zoho. This is my own example, not an official Zoho product.
 
+**About Catalyst by Zoho:** it is an [agent-ready, full-stack cloud](https://catalyst.zoho.com/). One project brings front-end hosting, functions, app hosting, databases, file storage, sign-in, jobs, events and AI services. Coding agents can work with it through [agent skills](https://catalyst.zoho.com/catalyst-agent-skills.html), an [MCP server](https://docs.catalyst.zoho.com/en/ai-toolkit/catalyst-mcp-server/overview/) and a [CLI mode without prompts](https://docs.catalyst.zoho.com/en/ai-toolkit/ni-cli/motivation/).
+
 Use it when a sender expects a fast answer, but your own server is slow, restarts, or is sometimes down. The relay answers as soon as the event is stored and does the delivery later.
 
 - Checks an HMAC signature over the exact bytes, in the [Standard Webhooks](https://www.standardwebhooks.com/) format.

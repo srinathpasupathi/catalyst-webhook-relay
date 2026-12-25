@@ -1,0 +1,12 @@
+{
+  "deployment": {
+    "name": "webhook_receiver",
+    "stack": "node24",
+    "type": "advancedio",
+    "env_variables": {
+      "WEBHOOK_SECRETS": "replace-me",
+      "ADMIN_TOKEN": "replace-me"
+    }
+  },
+  "execution": { "main": "index.js" }
+}

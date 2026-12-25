@@ -1,0 +1,13 @@
+{
+  "deployment": {
+    "name": "webhook_worker",
+    "stack": "node24",
+    "type": "job",
+    "env_variables": {
+      "TARGET_URL": "https://example.com/webhooks",
+      "TARGET_SECRET": "replace-me",
+      "MAX_ATTEMPTS": "8"
+    }
+  },
+  "execution": { "main": "index.js" }
+}

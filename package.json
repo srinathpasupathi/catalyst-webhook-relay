@@ -1,0 +1,14 @@
+{
+  "name": "catalyst-webhook-relay",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "send": "node test/send.js"
+  },
+  "devDependencies": {
+    "@zcatalyst/auth": "1.0.1",
+    "@zcatalyst/datastore": "1.0.0"
+  }
+}

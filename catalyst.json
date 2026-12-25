@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "source": "functions",
+    "targets": ["webhook_receiver", "webhook_worker"]
+  }
+}

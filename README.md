@@ -172,6 +172,10 @@ The wait doubles from 1 minute up to 6 hours, less up to half at random. With th
 - You need a strict order, exactly-once delivery, or many targets for each event.
 - You want to route events between Catalyst services and Zoho apps. Look at [Signals](https://docs.catalyst.zoho.com/en/signals/) first.
 
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
+
 ## Related examples
 
 - [catalyst-cron-heartbeat](https://github.com/srinathpasupathi/catalyst-cron-heartbeat): get an alert when a scheduled job did not run

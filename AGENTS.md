@@ -22,7 +22,7 @@ Webhook relay on Catalyst by Zoho. Two Node.js functions (stack `node24`), two D
 - A job function ends with `context.closeWithSuccess()` or `context.closeWithFailure()`.
 - A conditional UPDATE is not a lock; use an insert into a unique column.
 - The SDK can send a write again after a connection error, so `DUPLICATE_VALUE` can mean our own row. Read `run_id`.
-- ZCQL returns rows as `{ TableName: {...} }`, numbers as strings, at most 300 rows, and `LIMIT` counts from 1.
+- ZCQL returns rows as `{ TableName: {...} }`, numbers as strings, at most 300 rows by default, and `LIMIT` counts from 1.
 - ROWID is too large for a JavaScript number. Keep it as text.
 - SDK errors can be plain objects. Log only `code` and `message`: other fields can hold request headers.
 - In `catalyst.json` the key for the functions folder is `source`.
@@ -38,3 +38,7 @@ Webhook relay on Catalyst by Zoho. Two Node.js functions (stack `node24`), two D
 - `attempts` only goes up, also after a replay. Each attempt number can be used once.
 - Do not follow redirects, and do not resolve the target's name a second time after `address.js` has checked it.
 - Do not log headers, bodies or secrets, and do not commit the `catalyst-config.json` files.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).

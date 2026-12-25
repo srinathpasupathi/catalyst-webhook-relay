@@ -97,7 +97,7 @@ The quickest way is to open the folder in a coding agent and paste the prompt fr
    | `webhook_worker` | `TARGET_SECRET` | The relay signs its deliveries with it. Use a different secret from the one above |
    | `webhook_worker` | `MAX_ATTEMPTS` | 1 to 20. The default is 8 |
 
-4. **Test, link and deploy.** Keep the existing `catalyst.json` if the CLI asks.
+4. **Test, link and deploy.** Check afterwards that the content of `catalyst.json` is unchanged. The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
 
    ```bash
    npm ci
@@ -156,7 +156,7 @@ The wait doubles from 1 minute up to 6 hours, less up to half at random. With th
 
 - **The sender must use the Standard Webhooks format.** Stripe, GitHub, Slack and others sign in their own ways. For those, change `verify.js` to follow the documentation of that sender, and always check the raw bytes.
 - **A sender has to try again too.** Catalyst can answer 429 before the function runs, when many requests arrive at once. In one test with 25 requests at a time, 29 of 100 got that answer. Such an event is not stored, so the sender must repeat it.
-- **7,500 bytes is the largest body.** It is stored as Base64 in one Text column, which [holds 10,000 characters](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/). For larger events, put the body into [Stratus](https://docs.catalyst.zoho.com/en/cloud-scale/help/stratus/introduction/).
+- **7,500 bytes is the largest body.** It is stored as Base64 in one Text column, which [holds 10,000 characters](https://docs.catalyst.zoho.com/en/cloud-scale/help/data-store/columns/) by default. For larger events, put the body into [Stratus](https://docs.catalyst.zoho.com/en/cloud-scale/help/stratus/introduction/).
 - **Events can arrive in a different order.** Five deliveries run side by side, and a failed one waits. Use a time or a version from the event itself if the order matters.
 - **One run takes up to 100 events.** The rest waits for the next run.
 - **A conditional UPDATE is not a lock.** The right to send comes only from the insert into the unique column `attempt_key`.

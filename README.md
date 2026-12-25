@@ -172,6 +172,15 @@ The wait doubles from 1 minute up to 6 hours, less up to half at random. With th
 - You need a strict order, exactly-once delivery, or many targets for each event.
 - You want to route events between Catalyst services and Zoho apps. Look at [Signals](https://docs.catalyst.zoho.com/en/signals/) first.
 
+## Related examples
+
+- [catalyst-cron-heartbeat](https://github.com/srinathpasupathi/catalyst-cron-heartbeat): get an alert when a scheduled job did not run
+- [catalyst-feed-digest](https://github.com/srinathpasupathi/catalyst-feed-digest): read RSS and Atom feeds and make one digest a day
+- [catalyst-page-analytics](https://github.com/srinathpasupathi/catalyst-page-analytics): count page views on a small website without storing who came
+- [catalyst-scheduled-reports](https://github.com/srinathpasupathi/catalyst-scheduled-reports): email a daily or weekly report from a table, once per period
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
+
 ## License
 
 [MIT](LICENSE)
